@@ -308,14 +308,23 @@
         const hexColors = ['#f44336', '#2196F3', '#4CAF50', '#9C27B0']; 
 
         // Array Gradient Warna Warni untuk Kartu Kelas
-        const cardColors = [
-            'linear-gradient(135deg, #FF5252, #C62828)', // Kelas 1: Merah
-            'linear-gradient(135deg, #448AFF, #1565C0)', // Kelas 2: Biru
-            'linear-gradient(135deg, #4CAF50, #2E7D32)', // Kelas 3: Hijau
-            'linear-gradient(135deg, #FF9800, #EF6C00)', // Kelas 4: Oranye
-            'linear-gradient(135deg, #9C27B0, #6A1B9A)', // Kelas 5: Ungu
-            'linear-gradient(135deg, #00BCD4, #00838F)'  // Kelas 6: Cyan/Tosca
-        ];
+const cardColors = [
+                'linear-gradient(135deg, #FF9800, #F57F17)', // Oranye
+                'linear-gradient(135deg, #2196F3, #1565C0)', // Biru
+                'linear-gradient(135deg, #4CAF50, #2E7D32)', // Hijau
+                'linear-gradient(135deg, #9C27B0, #6A1B9A)', // Ungu
+                'linear-gradient(135deg, #F44336, #C62828)', // Merah
+                'linear-gradient(135deg, #00BCD4, #00838F)' // Cyan
+            ];
+            
+            const chapterColors = [
+                ['linear-gradient(135deg, #FF9800, #F57F17)', 'linear-gradient(135deg, #FFB300, #FF8F00)', 'linear-gradient(135deg, #FFCA28, #FFC107)', 'linear-gradient(135deg, #FFD54F, #FFC107)', 'linear-gradient(135deg, #FFE082, #FFCA28)'],
+                ['linear-gradient(135deg, #2196F3, #1565C0)', 'linear-gradient(135deg, #42A5F5, #2196F3)', 'linear-gradient(135deg, #64B5F6, #42A5F5)', 'linear-gradient(135deg, #90CAF9, #64B5F6)', 'linear-gradient(135deg, #BBDEFB, #90CAF9)'],
+                ['linear-gradient(135deg, #4CAF50, #2E7D32)', 'linear-gradient(135deg, #66BB6A, #4CAF50)', 'linear-gradient(135deg, #81C784, #66BB6A)', 'linear-gradient(135deg, #A5D6A7, #81C784)', 'linear-gradient(135deg, #C8E6C9, #A5D6A7)'],
+                ['linear-gradient(135deg, #9C27B0, #6A1B9A)', 'linear-gradient(135deg, #BA68C8, #9C27B0)', 'linear-gradient(135deg, #CE93D8, #BA68C8)', 'linear-gradient(135deg, #E1BEE7, #CE93D8)', 'linear-gradient(135deg, #F3E5F5, #E1BEE7)'],
+                ['linear-gradient(135deg, #F44336, #C62828)', 'linear-gradient(135deg, #EF5350, #F44336)', 'linear-gradient(135deg, #E57373, #EF5350)', 'linear-gradient(135deg, #EF9A9A, #E57373)', 'linear-gradient(135deg, #FFCDD2, #EF9A9A)'],
+                ['linear-gradient(135deg, #00BCD4, #00838F)', 'linear-gradient(135deg, #26C6DA, #00BCD4)', 'linear-gradient(135deg, #4DD0E1, #26C6DA)', 'linear-gradient(135deg, #80DEEA, #4DD0E1)', 'linear-gradient(135deg, #B2EBF2, #80DEEA)']
+            ];
 
         // Fitur Text-to-Speech (Membaca Materi)
         function toggleTTS() {
@@ -414,16 +423,21 @@
             const container = document.getElementById('class-cards-container');
             container.innerHTML = '';
             
-            const classIcons = ['🎒', '📚', '📐', '✏️', '🔬', '🎓'];
+            const logoUrl = 'https://images2.imgbox.com/4b/66/NcyQCbE8_o.png';
             
             materiDatabase.forEach((item, index) => {
                 const card = document.createElement('div');
                 card.className = 'class-card';
-                card.style.background = cardColors[index % cardColors.length]; // Warna gradasi unik untuk setiap kartu
+                card.style.background = cardColors[index % cardColors.length];
                 card.innerHTML = `
-                    <div class="class-icon">${classIcons[index]}</div>
-                    <h3>${item.kelas}</h3>
-                    <p>${item.bab.length} Bab Materi & Kuis</p>
+                    <div class="class-card-badge">📖 ${item.bab.length} Bab</div>
+                    <div class="class-icon-container">
+                        <img src="${logoUrl}" class="card-logo-img" alt="Logo">
+                    </div>
+                    <div class="class-card-text">
+                        <h3>${item.kelas}</h3>
+                        <p>Materi & Kuis Interaktif</p>
+                    </div>
                 `;
                 card.onclick = () => openChapterList(index);
                 container.appendChild(card);
@@ -435,9 +449,11 @@
             document.getElementById('chapter-list-title').textContent = "Materi " + materiDatabase[index].kelas;
             const container = document.getElementById('chapter-cards-container');
             container.innerHTML = '';
+            const classColors = chapterColors[index % chapterColors.length];
             materiDatabase[index].bab.forEach((babItem, babIndex) => {
                 const card = document.createElement('div');
                 card.className = 'chapter-card';
+                card.style.background = classColors[babIndex % classColors.length];
                 card.innerHTML = `<h3>${babItem.judulBab}</h3><p>Membaca ${babItem.subBab.length} sub-bab.</p>`;
                 card.onclick = () => openMateriReading(babIndex);
                 container.appendChild(card);

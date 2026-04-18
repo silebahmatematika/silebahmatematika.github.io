@@ -16,21 +16,36 @@
         <div class="star s10"></div>
     </div>
 
-    <header style="display: flex; justify-content: space-between; align-items: center;">
-        <div style="display: flex; align-items: center; gap: 10px;">
-            <div style="font-size: 1.8rem; height: 35px; display: flex; align-items: center;">🐝</div>
-            <h1 style="text-transform: uppercase; letter-spacing: 1px; color: #ffffff; text-shadow: 2px 2px 4px rgba(0,0,0,0.2); font-size: 1.1rem; margin: 0; line-height: 1.2;">SILEBAH EDU<br>MATEMATIKA</h1>
+    <header>
+        <div class="header-inner">
+            <div class="header-brand">
+                <div class="header-logo">
+                    <img src="https://images2.imgbox.com/4b/66/NcyQCbE8_o.png" alt="Logo" class="logo-img">
+                </div>
+                <h1>SILEBAH EDU<br>MATEMATIKA</h1>
+            </div>
+            <button class="header-admin-btn" onclick="checkAdminPassword()">
+                <span>⚙️</span> Admin
+            </button>
         </div>
-        <button class="btn-primary" style="margin: 0; padding: 8px 15px; font-size: 0.9rem; background-color: #333; color: white; width: auto; box-shadow: 0 4px 0 #111;" onclick="checkAdminPassword()">Admin</button>
     </header>
 
     <div class="container">
         
         <!-- LEVEL 0: DASHBOARD UTAMA -->
         <div id="screen-dashboard" class="screen active">
-            <div style="text-align: center;"> <!-- Tambahan wrapper agar subtitle di tengah -->
-                <h2 class="section-title">SELAMAT DATANG DI MEDIA PEMBELAJARAN MATEMATIKA</h2>
-                <p class="section-subtitle">SILAHKAN PILIH KELAS ANDA DAN MULAI BELAJAR</p>
+            <div class="hero-section">
+                <div class="hero-content">
+                    <div class="hero-badge">Platform Pembelajaran Interaktif</div>
+                    <h2 class="section-title">SELAMAT DATANG DI<br>SILEBAH EDU MATEMATIKA</h2>
+                    <p class="section-subtitle">Pilih kelasmu dan mulai perjalanan belajarmu sekarang!</p>
+                </div>
+                <div class="hero-decoration">
+                    <img src="https://images2.imgbox.com/4b/66/NcyQCbE8_o.png" alt="Logo" class="hero-main-icon">
+                </div>
+            </div>
+            <div class="section-label">
+                <span>PILIH KELAS</span>
             </div>
             <div class="card-grid" id="class-cards-container"></div>
         </div>
@@ -196,6 +211,12 @@
     </audio>
 
     <!-- Bank Soal Generator -->
+    <script src="bank_soal_kelas_1.js"></script>
+    <script src="bank_soal_kelas_2.js"></script>
+    <script src="bank_soal_kelas_3.js"></script>
+    <script src="bank_soal_kelas_4.js"></script>
+    <script src="bank_soal_kelas_5.js"></script>
+    <script src="bank_soal_kelas_6.js"></script>
     <script src="bank_soal.js"></script>
     <script src="script.js"></script>
 </body>
