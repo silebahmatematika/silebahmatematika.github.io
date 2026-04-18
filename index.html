@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SILEBAH EDU MATEMATIKA</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- Animasi Bintang Global (Latar Belakang Kuning Cerah) -->
+    <div class="stars-bg">
+        <div class="star s1"></div><div class="star s2"></div><div class="star s3"></div>
+        <div class="star s4"></div><div class="star s5"></div><div class="star s6"></div>
+        <div class="star s7"></div><div class="star s8"></div><div class="star s9"></div>
+        <div class="star s10"></div>
+    </div>
+
+    <header style="display: flex; justify-content: space-between; align-items: center;">
+        <div style="display: flex; align-items: center; gap: 10px;">
+            <div style="font-size: 1.8rem; height: 35px; display: flex; align-items: center;">🐝</div>
+            <h1 style="text-transform: uppercase; letter-spacing: 1px; color: #ffffff; text-shadow: 2px 2px 4px rgba(0,0,0,0.2); font-size: 1.1rem; margin: 0; line-height: 1.2;">SILEBAH EDU<br>MATEMATIKA</h1>
+        </div>
+        <button class="btn-primary" style="margin: 0; padding: 8px 15px; font-size: 0.9rem; background-color: #333; color: white; width: auto; box-shadow: 0 4px 0 #111;" onclick="checkAdminPassword()">Admin</button>
+    </header>
+
+    <div class="container">
+        
+        <!-- LEVEL 0: DASHBOARD UTAMA -->
+        <div id="screen-dashboard" class="screen active">
+            <div style="text-align: center;"> <!-- Tambahan wrapper agar subtitle di tengah -->
+                <h2 class="section-title">SELAMAT DATANG DI MEDIA PEMBELAJARAN MATEMATIKA</h2>
+                <p class="section-subtitle">SILAHKAN PILIH KELAS ANDA DAN MULAI BELAJAR</p>
+            </div>
+            <div class="card-grid" id="class-cards-container"></div>
+        </div>
+
+        <!-- LEVEL 1: DAFTAR KARTU BAB & TOMBOL KUIS -->
+        <div id="screen-chapter-list" class="screen">
+            <div class="top-bar">
+                <h2 id="chapter-list-title">Materi Kelas X</h2>
+                <button class="btn-back" onclick="showScreen('screen-dashboard')">Kembali ke Beranda</button>
+            </div>
+            <p style="margin-bottom: 20px; color: #444; font-weight: bold; text-align: center;">Pilih kartu bab di bawah ini untuk membaca uraian materi pembelajaran.</p>
+            <div class="card-grid" id="chapter-cards-container"></div>
+            <div class="quiz-banner">
+                <h3 style="color: white;">Sudah Selesai Membaca?</h3>
+                <p style="color:#E8F5E9; margin-bottom:10px;">Uji pemahamanmu dengan mengikuti kuis interaktif berhadiah poin!</p>
+                <button class="btn-start-quiz-banner" onclick="openKuisSetup()">🎯 Masuk ke Menu Kuis Permainan</button>
+            </div>
+        </div>
+
+        <!-- LEVEL 2: URAIAN MATERI BAB -->
+        <div id="screen-materi-reading" class="screen">
+            <div class="top-bar">
+                <h2 id="reading-chapter-title">Judul Bab</h2>
+                <button class="btn-back" onclick="showScreen('screen-chapter-list')">Kembali ke Daftar Bab</button>
+            </div>
+            
+            <!-- Tombol Text to Speech (Fitur Suara) -->
+            <div style="text-align: center;">
+                <button id="btn-tts-toggle" class="btn-tts" onclick="toggleTTS()">🔊 Dengarkan Materi</button>
+            </div>
+
+            <div class="materi-content" id="materi-content-body"></div>
+        </div>
+
+        <!-- LEVEL 3: SETUP KUIS -->
+        <div id="screen-kuis-setup" class="screen">
+            <div class="top-bar">
+                <h2>Pengaturan Kuis Multiplayer</h2>
+                <button class="btn-back" onclick="showScreen('screen-chapter-list')">Kembali</button>
+            </div>
+
+            <div class="card-container">
+                <p style="text-align: center; margin-bottom: 20px; color: #555; font-weight: bold;">Silakan atur kuis untuk <b id="setup-kelas-label" style="color:var(--secondary);">Kelas X</b>.</p>
+                
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>Mata Pelajaran</label>
+                        <input type="text" id="input-mapel" value="Matematika" readonly style="background: #eee; font-weight:bold;">
+                    </div>
+                    <div class="form-group">
+                        <label>Pilih Bab Materi Kuis</label>
+                        <select id="select-bab"></select>
+                    </div>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>Asal Sekolah</label>
+                        <input type="text" id="input-sekolah" placeholder="Contoh: SDN Ngadirejo 03" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Kelas (Isi Manual)</label>
+                        <input type="text" id="input-kelas-manual" placeholder="Contoh: Kelas 5B" required>
+                    </div>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>Banyak Soal per Pemain</label>
+                        <select id="select-jumlah">
+                            <option value="15">15 Soal</option>
+                            <option value="20">20 Soal</option>
+                            <option value="25">25 Soal</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label>Jumlah Pemain (Balapan Bendera)</label>
+                        <select id="select-jumlah-pemain" onchange="renderPlayerInputs()">
+                            <option value="1">1 Pemain</option>
+                            <option value="2">2 Pemain</option>
+                            <option value="4">4 Pemain</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div id="player-inputs-container">
+                    <!-- Dynamic inputs rendered here -->
+                </div>
+
+                <button class="btn-primary" style="background-color: var(--secondary);" onclick="startQuiz()">🚀 Mulai Permainan!</button>
+            </div>
+        </div>
+
+        <!-- LEVEL 4: AREA GAME KUIS -->
+        <div id="screen-game" class="screen" style="padding-top: 5px;">
+            <div class="top-bar" style="margin-bottom: 10px; padding: 10px 15px;">
+                <h2 id="judul-bab-aktif" style="font-size: 1.2rem; margin: 0;">Materi Kuis</h2>
+                <button class="btn-back" style="padding: 5px 10px; font-size: 0.9rem;" onclick="showKeluarModal()">Kembali</button>
+            </div>
+            
+            <p style="text-align: center; margin-bottom: 15px; font-weight: bold; color: var(--danger); font-size: 0.95rem; letter-spacing: 0.5px;">Jawab soal untuk menaikkan bendera! Siapa yang pertama kali mencapai puncak mendapat Bonus +10 Poin!</p>
+            
+            <div id="game-area-grid">
+                <!-- Dynamic Player Game Boards (Papan Bermain Serentak) rendered here -->
+            </div>
+        </div>
+
+        <!-- LEVEL 5: HASIL KUIS -->
+        <div id="screen-result" class="screen">
+            <div id="result-area-card">
+                <h2 style="color: var(--secondary); text-align: center; text-transform: uppercase;">Kuis Selesai! Hasil Akhir:</h2>
+                
+                <div class="result-grid" id="result-grid-container">
+                    <!-- Dynamic player results rendered here -->
+                </div>
+
+                <div style="text-align: center; margin-top: 30px; display:flex; flex-direction:column; align-items:center; gap: 15px;">
+                    <!-- Tombol Manual Play Audio -->
+                    <button class="btn-primary" style="background: #FFB300; color: #000; max-width: 400px; margin:0; box-shadow: 0 4px 0 #F57F17;" onclick="toggleMusic()">🔊 Putar / Hentikan Lagu Indonesia Raya</button>
+                    
+                    <!-- Menyimpan data berjalan secara otomatis di belakang layar -->
+
+                    <!-- Area notifikasi status simpan -->
+                    <div id="sheets-status-area" style="display:none; max-width: 420px; width:100%; border-radius: 10px; padding: 15px 20px; text-align:center; font-weight:bold; font-size:1rem;"></div>
+
+                    <!-- Tombol buka spreadsheet (muncul setelah sukses simpan) -->
+                    <a id="btn-buka-sheets" href="#" target="_blank" style="display:none; background: #0d652d; color: white; padding: 14px 28px; border-radius: 8px; font-weight:bold; text-decoration:none; font-size:1.1rem; box-shadow: 0 4px 0 #074a20; max-width: 400px; width:100%; text-align:center;">
+                        🔗 Buka &amp; Download Hasil di Google Sheets
+                    </a>
+
+                    <button class="btn-primary btn-download" style="max-width: 400px; margin:0;" onclick="downloadWord()">📄 Unduh Rangkuman Semua Pemain (Ms Word)</button>
+                    <button class="btn-primary" style="background: #4CAF50; box-shadow: 0 4px 0 #2E7D32; max-width: 400px; margin:0;" onclick="showScreen('screen-kuis-setup')">🔄 Main Lagi</button>
+                    <button class="btn-primary" style="background: #29B6F6; color: white; border: none; max-width: 400px; margin:0; box-shadow: 0 4px 0 #0288D1;" onclick="showScreen('screen-dashboard')">🏠 Kembali ke Beranda</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- MODAL KONFIRMASI KELUAR -->
+        <div id="custom-confirm-modal" class="modal-overlay">
+            <div class="modal-content">
+                <h3>Konfirmasi Keluar</h3>
+                <p>Yakin mau keluar? Permainan kuis yang sedang berjalan akan dibatalkan.</p>
+                <div class="modal-actions">
+                    <button class="btn-primary" style="background: var(--danger); box-shadow: 0 4px 0 #b71c1c; color: white;" onclick="confirmKeluar(true)">Ya, Keluar</button>
+                    <button class="btn-primary" style="background: #FFB300; box-shadow: 0 4px 0 #F57F17; color: white;" onclick="confirmKeluar(false)">Tidak, Lanjut Main</button>
+                </div>
+            </div>
+        </div>
+
+    </div> <!-- Akhir dari div.container -->
+
+    <!-- Watermark / Footer di bawah aplikasi -->
+    <div class="watermark">
+        &copy; 2026 <span>SILEBAH EDU MATEMATIKA</span> | Media Pembelajaran Interaktif Kurikulum Merdeka<br>
+        <span style="font-size: 0.9em; margin-top: 5px; display: inline-block; color: #777;">Created By Fudak Winduko</span>
+    </div>
+
+    <!-- Audio Element untuk Lagu Indonesia Raya (Multisource untuk mencegah NotSupportedError) -->
+    <audio id="bgm-indonesia-raya" preload="auto">
+        <!-- Menyediakan format fallback .mp3 untuk Safari/iOS yang tidak mendukung .ogg -->
+        <source src="https://upload.wikimedia.org/wikipedia/commons/transcoded/2/28/Indonesia_Raya.ogg/Indonesia_Raya.ogg.mp3" type="audio/mpeg">
+        <source src="https://upload.wikimedia.org/wikipedia/commons/2/28/Indonesia_Raya.ogg" type="audio/ogg">
+    </audio>
+
+    <!-- Bank Soal Generator -->
+    <script src="bank_soal.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>
