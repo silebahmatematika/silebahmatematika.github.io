@@ -778,6 +778,84 @@ const cardColors = [
             document.body.appendChild(link); link.click(); document.body.removeChild(link);
         }
 
+        // Integrasi Rangkuman dari File Eksternal
+        function integrasiRangkuman() {
+            function prosesRangkuman(dataRangkuman, namaKelas) {
+                if (typeof dataRangkuman !== 'undefined') {
+                    const kelasData = materiDatabase.find(k => k.kelas === namaKelas);
+                    if (kelasData) {
+                        const daftarBab = dataRangkuman.bab || dataRangkuman.rangkuman;
+                        if (!daftarBab) return;
+
+                        daftarBab.forEach((rangkumanBab, index) => {
+                            if (kelasData.bab[index]) {
+                                let uraianHtml = `
+                                <div style="background-color: #f9f9f9; padding: 15px; border-radius: 10px; margin-top: 20px; border-left: 5px solid var(--secondary);">
+                                    <p style="font-weight: bold; color: var(--secondary); margin-bottom: 10px;">Ringkasan: ${rangkumanBab.ringkasan || rangkumanBab.bab}</p>
+                                `;
+                                
+                                const poinList = rangkumanBab.poinPenting || rangkumanBab.materi;
+                                
+                                poinList.forEach((poin, i) => {
+                                    let penjelasanHtml = poin.penjelasan;
+                                    let contohHtml = poin.contoh || '';
+                                    let angkaHtml = poin.angka || '';
+                                    
+                                    if (poin.uraianLengkap) {
+                                        penjelasanHtml += '<br><br><strong>Uraian Lengkap:</strong><ul style="margin-top:5px; margin-left: 20px;">' + poin.uraianLengkap.map(u => `<li>${u}</li>`).join('') + '</ul>';
+                                    }
+                                    if (poin.contohBenda) {
+                                        contohHtml = '<ul style="margin-left: 20px;">' + poin.contohBenda.map(b => `<li>${b}</li>`).join('') + '</ul>';
+                                    }
+                                    if (poin.contohAngka) {
+                                        angkaHtml = '<ul style="margin-left: 20px;">' + poin.contohAngka.map(a => `<li>${a}</li>`).join('') + '</ul>';
+                                    }
+
+                                    let gambarHtml = '';
+                                    if (poin.gambar) {
+                                        if (poin.gambar.startsWith('http') || poin.gambar.startsWith('/')) {
+                                            gambarHtml = `<img src="${poin.gambar}" alt="${poin.judul}" style="width: 60px; height: 60px; margin-bottom: 5px;">`;
+                                        } else {
+                                            gambarHtml = `<div style="font-size: 2.5rem; margin-bottom: 5px;">${poin.gambar}</div>`;
+                                        }
+                                    }
+                                    
+                                    uraianHtml += `
+                                    <div style="margin-top: 15px; padding: 15px; border: 1px solid #ddd; border-radius: 8px; background-color: #fff;">
+                                        <h4 style="color: #333; margin-bottom: 8px;">⭐ ${i + 1}. ${poin.judul}</h4>
+                                        <div style="margin-bottom: 8px; color: #555; line-height: 1.5;"><strong>Penjelasan:</strong> ${penjelasanHtml}</div>
+                                        <div style="margin-bottom: 8px; color: #555; line-height: 1.5;"><strong>Contoh:</strong> ${contohHtml}</div>
+                                        <div class="visual-box" style="margin-top: 15px; display: flex; align-items: center; justify-content: center; gap: 15px;">
+                                            <div class="visual-item" style="text-align: center;">
+                                                ${gambarHtml}
+                                                <div class="visual-label" style="font-weight: bold; color: var(--danger); font-size: 1.1rem;">${angkaHtml}</div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    `;
+                                });
+                                
+                                uraianHtml += `</div>`;
+                                
+                                kelasData.bab[index].subBab.push({
+                                    judulSubBab: "Rangkuman Bab",
+                                    uraian: uraianHtml
+                                });
+                            }
+                        });
+                    }
+                }
+            }
+
+            if (typeof rangkumanKelas1 !== 'undefined') prosesRangkuman(rangkumanKelas1, "Kelas 1");
+            if (typeof rangkumanKelas2 !== 'undefined') prosesRangkuman(rangkumanKelas2, "Kelas 2");
+            if (typeof rangkumanKelas3 !== 'undefined') prosesRangkuman(rangkumanKelas3, "Kelas 3");
+            if (typeof rangkumanKelas4 !== 'undefined') prosesRangkuman(rangkumanKelas4, "Kelas 4");
+            if (typeof rangkumanKelas5 !== 'undefined') prosesRangkuman(rangkumanKelas5, "Kelas 5");
+            if (typeof rangkumanKelas6 !== 'undefined') prosesRangkuman(rangkumanKelas6, "Kelas 6");
+        }
+
+        integrasiRangkuman();
         renderDashboard();
 
         // ============================================================
